@@ -100,6 +100,22 @@ sequenceDiagram
 
 你自己的消息和表情回应会被忽略。收到第一条回复后会再观察一分钟，把连续的消息一起交给 Claude。如果答复只是“我看一下”，Claude 会继续等待。
 
+## Codex
+
+在 Codex CLI 中同样可用。后台命令结束时 Codex 不会唤醒会话，所以脚本会自己送达回复：它通过 Codex CLI 运行的本地 app-server 在该线程上开始新一轮对话，回复会出现在打开的会话中。
+
+按快速开始第 1 步配置好 agent-slack，然后把技能放到 Codex 查找技能的位置：
+
+```bash
+git clone https://github.com/feelgom/claude-slack-wait ~/claude-slack-wait
+mkdir -p ~/.agents/skills
+ln -s ~/claude-slack-wait/skills/claude-slack-wait ~/.agents/skills/claude-slack-wait
+```
+
+- 由其他应用（如 T3 Code）运行的 Codex 会话无法用这种方式唤醒。脚本会说明这一点并立即停止。
+- Codex 将这个 app-server 协议标为实验性功能。[每日测试](.github/workflows/test.yml)会用最新的 Codex 版本进行检查。
+- 在 Codex 中，回复作为对话中的新消息到达，而不是命令输出。
+
 ## 安全
 
 - 脚本只读取 Slack，不会发送消息或添加表情回应，也不会主动标记为已读。
@@ -129,10 +145,10 @@ sequenceDiagram
 ## 开发
 
 ```bash
-cd skills/claude-slack-wait/scripts && python3 -m unittest test_slack_wait
+cd skills/claude-slack-wait/scripts && python3 -m unittest
 ```
 
-仅使用 Python 标准库。欢迎提交 Issue 和 Pull Request。
+仅使用 Python 标准库。安装了 `codex` 时会运行 Codex 测试；它使用模拟模型，因此不需要 API 密钥。欢迎提交 Issue 和 Pull Request。
 
 ## 许可证
 
