@@ -23,7 +23,7 @@ jobs:
       - name: Install the latest Codex CLI
         run: npm install --global @openai/codex@latest && codex --version
       - name: Run tests
-        working-directory: skills/claude-slack-wait/scripts
+        working-directory: skills/wake-on-reply/scripts
         env:
           REQUIRE_CODEX: '1'
         run: python -W error::ResourceWarning -m unittest -v

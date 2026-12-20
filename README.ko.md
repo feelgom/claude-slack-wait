@@ -2,7 +2,7 @@
   <img src="assets/hero.svg" alt="Slack 답글이 기다리던 Claude Code 세션을 깨우는 모습" width="100%">
 </p>
 
-<h1 align="center">claude-slack-wait</h1>
+<h1 align="center">wake-on-reply</h1>
 
 <p align="center">
   <strong>Slack에 물어보고 자리를 떠나세요. 답이 오면 Claude가 하던 일을 이어갑니다.</strong>
@@ -26,7 +26,7 @@ Claude  이 스레드를 기다리겠습니다. 답이 오면 계획을 업데�
 
         ⋯ 3시간 뒤, 자리에는 아무도 없음 ⋯
 
-        [claude-slack-wait] New replies: 1, new reactions: 0
+        [wake-on-reply] New replies: 1, new reactions: 0
 Claude  미나 님이 B안을 골랐고 기존 인덱스는 일주일 유지하자고 했습니다.
         마이그레이션 계획을 업데이트합니다…
 ```
@@ -51,13 +51,24 @@ agent-slack auth test
 **2. Claude Code에 스킬을 추가합니다.**
 
 ```bash
-claude plugin marketplace add feelgom/claude-slack-wait
-claude plugin install slack-wait@claude-slack-wait
+claude plugin marketplace add feelgom/wake-on-reply
+claude plugin install wake-on-reply@wake-on-reply
 ```
 
 **3. 새 세션을 열고 Slack 링크와 다음에 할 일을 말합니다.** 링크는 Slack 메시지의 **추가 작업 → 링크 복사**로 얻습니다.
 
 > `<Slack 링크>` 여기 답 오면 이어서 해줘.
+
+## claude-slack-wait에서 옮겨 오기
+
+이 프로젝트의 예전 이름은 `claude-slack-wait`입니다. GitHub이 옛 주소를 넘겨 주지만 플러그인 ID가 바뀌었으니, 한 번 다시 설치하고 새 세션을 시작하세요.
+
+```bash
+claude plugin uninstall slack-wait@claude-slack-wait
+claude plugin marketplace remove claude-slack-wait
+claude plugin marketplace add feelgom/wake-on-reply
+claude plugin install wake-on-reply@wake-on-reply
+```
 
 ## 이렇게 말해 보세요
 
@@ -107,9 +118,9 @@ Codex CLI에서도 동작합니다. Codex는 백그라운드 명령이 끝나도
 빠른 시작 1단계처럼 agent-slack을 설정한 뒤, Codex가 스킬을 찾는 곳에 스킬을 둡니다.
 
 ```bash
-git clone https://github.com/feelgom/claude-slack-wait ~/claude-slack-wait
+git clone https://github.com/feelgom/wake-on-reply ~/wake-on-reply
 mkdir -p ~/.agents/skills
-ln -s ~/claude-slack-wait/skills/claude-slack-wait ~/.agents/skills/claude-slack-wait
+ln -s ~/wake-on-reply/skills/wake-on-reply ~/.agents/skills/wake-on-reply
 ```
 
 - T3 Code처럼 다른 앱이 실행하는 Codex 세션은 이 방법으로 깨울 수 없습니다. 스크립트가 그렇게 알리고 바로 멈춥니다.
@@ -140,12 +151,12 @@ ln -s ~/claude-slack-wait/skills/claude-slack-wait ~/.agents/skills/claude-slack
 | `invalid_auth` 또는 `not_authed` | `agent-slack auth import-desktop` |
 | Slack 데스크톱 앱이 없음 | `agent-slack auth import-chrome`(macOS) 또는 `import-firefox` |
 | `channel_not_found` | 내 계정으로 링크가 열리는지 확인 |
-| Claude가 스킬을 쓰지 않음 | 새 세션을 열거나 "claude-slack-wait 써줘"라고 말하기 |
+| Claude가 스킬을 쓰지 않음 | 새 세션을 열거나 "wake-on-reply 써줘"라고 말하기 |
 
 ## 개발
 
 ```bash
-cd skills/claude-slack-wait/scripts && python3 -m unittest
+cd skills/wake-on-reply/scripts && python3 -m unittest
 ```
 
 Python 표준 라이브러리만 사용합니다. Codex 테스트는 `codex`가 설치되어 있을 때 돌고, 가짜 모델을 쓰므로 API 키가 필요 없습니다. 이슈와 PR을 환영합니다.

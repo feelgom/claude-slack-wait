@@ -16,7 +16,7 @@
   <g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="17">
     <text x="716" y="132" fill="#9aa2b5">&gt; continue when Mina answers</text>
     <text x="716" y="170" fill="#e8eaf0">Waiting on the thread.</text>
-    <text x="716" y="218" fill="#5fd39b">[claude-slack-wait] New replies: 1</text>
+    <text x="716" y="218" fill="#5fd39b">[wake-on-reply] New replies: 1</text>
     <text x="716" y="256" fill="#e8eaf0">Mina picked B. Updating the</text>
     <text x="716" y="282" fill="#e8eaf0">migration plan…</text>
   </g>

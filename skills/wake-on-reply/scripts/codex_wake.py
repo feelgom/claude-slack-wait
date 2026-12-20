@@ -37,7 +37,7 @@ class Connection:
         head = self._read_until(b'\r\n\r\n')
         if b' 101 ' not in head.split(b'\r\n')[0]:
             raise CodexError(f'The Codex app-server refused the connection: {head[:200]!r}')
-        self.request('initialize', {'clientInfo': {'name': 'claude-slack-wait', 'version': '1'}})
+        self.request('initialize', {'clientInfo': {'name': 'wake-on-reply', 'version': '1'}})
         self._send({'method': 'initialized'})
 
     def close(self):

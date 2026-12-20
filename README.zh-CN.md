@@ -2,7 +2,7 @@
   <img src="assets/hero.svg" alt="Slack 回复唤醒正在等待的 Claude Code 会话" width="100%">
 </p>
 
-<h1 align="center">claude-slack-wait</h1>
+<h1 align="center">wake-on-reply</h1>
 
 <p align="center">
   <strong>在 Slack 上提问，然后放心离开。对方一回复，Claude 就接着干活。</strong>
@@ -26,7 +26,7 @@ Claude  我会等待这个消息列，收到答复后更新计划。
 
         ⋯ 3 小时后，电脑前没有人 ⋯
 
-        [claude-slack-wait] New replies: 1, new reactions: 0
+        [wake-on-reply] New replies: 1, new reactions: 0
 Claude  Mina 选择了方案 B，并希望旧索引保留一周。
         正在更新迁移计划…
 ```
@@ -51,13 +51,24 @@ agent-slack auth test
 **2. 把技能添加到 Claude Code。**
 
 ```bash
-claude plugin marketplace add feelgom/claude-slack-wait
-claude plugin install slack-wait@claude-slack-wait
+claude plugin marketplace add feelgom/wake-on-reply
+claude plugin install wake-on-reply@wake-on-reply
 ```
 
 **3. 打开新会话，粘贴 Slack 链接并说明接下来要做什么。** 在 Slack 消息上选择**更多操作 → 复制链接**即可获得链接。
 
 > `<Slack 链接>` 等对方回复后继续。
+
+## 从 claude-slack-wait 迁移
+
+本项目原名 `claude-slack-wait`。GitHub 会转发旧地址，但插件 ID 已更改，请重新安装一次并开启新会话：
+
+```bash
+claude plugin uninstall slack-wait@claude-slack-wait
+claude plugin marketplace remove claude-slack-wait
+claude plugin marketplace add feelgom/wake-on-reply
+claude plugin install wake-on-reply@wake-on-reply
+```
 
 ## 可以这样说
 
@@ -107,9 +118,9 @@ sequenceDiagram
 按快速开始第 1 步配置好 agent-slack，然后把技能放到 Codex 查找技能的位置：
 
 ```bash
-git clone https://github.com/feelgom/claude-slack-wait ~/claude-slack-wait
+git clone https://github.com/feelgom/wake-on-reply ~/wake-on-reply
 mkdir -p ~/.agents/skills
-ln -s ~/claude-slack-wait/skills/claude-slack-wait ~/.agents/skills/claude-slack-wait
+ln -s ~/wake-on-reply/skills/wake-on-reply ~/.agents/skills/wake-on-reply
 ```
 
 - 由其他应用（如 T3 Code）运行的 Codex 会话无法用这种方式唤醒。脚本会说明这一点并立即停止。
@@ -140,12 +151,12 @@ ln -s ~/claude-slack-wait/skills/claude-slack-wait ~/.agents/skills/claude-slack
 | `invalid_auth` 或 `not_authed` | `agent-slack auth import-desktop` |
 | 没有 Slack 桌面应用 | `agent-slack auth import-chrome`（macOS）或 `import-firefox` |
 | `channel_not_found` | 确认你的账号可以打开该链接 |
-| Claude 没有使用该技能 | 打开新会话，或直接说“使用 claude-slack-wait” |
+| Claude 没有使用该技能 | 打开新会话，或直接说“使用 wake-on-reply” |
 
 ## 开发
 
 ```bash
-cd skills/claude-slack-wait/scripts && python3 -m unittest
+cd skills/wake-on-reply/scripts && python3 -m unittest
 ```
 
 仅使用 Python 标准库。安装了 `codex` 时会运行 Codex 测试；它使用模拟模型，因此不需要 API 密钥。欢迎提交 Issue 和 Pull Request。

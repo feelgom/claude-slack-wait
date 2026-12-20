@@ -2,7 +2,7 @@
   <img src="assets/hero.svg" alt="Slackの返信が待機中のClaude Codeセッションを起こす様子" width="100%">
 </p>
 
-<h1 align="center">claude-slack-wait</h1>
+<h1 align="center">wake-on-reply</h1>
 
 <p align="center">
   <strong>Slackで質問したら、席を離れて大丈夫。返信が来ればClaudeが作業を再開します。</strong>
@@ -26,7 +26,7 @@ Claude  このスレッドを待ちます。回答が来たら計画を更新し
 
         ⋯ 3時間後、席には誰もいない ⋯
 
-        [claude-slack-wait] New replies: 1, new reactions: 0
+        [wake-on-reply] New replies: 1, new reactions: 0
 Claude  ミナさんはB案を選び、古いインデックスは1週間残したいとのことです。
         移行計画を更新します…
 ```
@@ -51,13 +51,24 @@ agent-slack auth test
 **2. Claude Codeにスキルを追加します。**
 
 ```bash
-claude plugin marketplace add feelgom/claude-slack-wait
-claude plugin install slack-wait@claude-slack-wait
+claude plugin marketplace add feelgom/wake-on-reply
+claude plugin install wake-on-reply@wake-on-reply
 ```
 
 **3. 新しいセッションを開き、Slackのリンクと次にしてほしいことを伝えます。** リンクはSlackメッセージの**その他 → リンクをコピー**で取得できます。
 
 > `<Slackリンク>` 返信が来たら続けて。
+
+## claude-slack-waitからの移行
+
+このプロジェクトの旧名は`claude-slack-wait`です。GitHubは旧アドレスを転送しますが、プラグインIDが変わったため、一度再インストールして新しいセッションを開始してください。
+
+```bash
+claude plugin uninstall slack-wait@claude-slack-wait
+claude plugin marketplace remove claude-slack-wait
+claude plugin marketplace add feelgom/wake-on-reply
+claude plugin install wake-on-reply@wake-on-reply
+```
 
 ## 伝え方の例
 
@@ -107,9 +118,9 @@ Codex CLIでも動作します。Codexはバックグラウンドコマンドが
 クイックスタートの手順1と同じくagent-slackを設定してから、Codexがスキルを探す場所にスキルを置きます。
 
 ```bash
-git clone https://github.com/feelgom/claude-slack-wait ~/claude-slack-wait
+git clone https://github.com/feelgom/wake-on-reply ~/wake-on-reply
 mkdir -p ~/.agents/skills
-ln -s ~/claude-slack-wait/skills/claude-slack-wait ~/.agents/skills/claude-slack-wait
+ln -s ~/wake-on-reply/skills/wake-on-reply ~/.agents/skills/wake-on-reply
 ```
 
 - T3 Codeなど、ほかのアプリが実行するCodexセッションはこの方法では起こせません。スクリプトがその旨を伝えてすぐに止まります。
@@ -140,12 +151,12 @@ ln -s ~/claude-slack-wait/skills/claude-slack-wait ~/.agents/skills/claude-slack
 | `invalid_auth`または`not_authed` | `agent-slack auth import-desktop` |
 | Slackデスクトップアプリがない | `agent-slack auth import-chrome`(macOS)または`import-firefox` |
 | `channel_not_found` | 自分のアカウントでリンクを開けるか確認 |
-| Claudeがスキルを使わない | 新しいセッションを開くか、「claude-slack-waitを使って」と伝える |
+| Claudeがスキルを使わない | 新しいセッションを開くか、「wake-on-replyを使って」と伝える |
 
 ## 開発
 
 ```bash
-cd skills/claude-slack-wait/scripts && python3 -m unittest
+cd skills/wake-on-reply/scripts && python3 -m unittest
 ```
 
 Python標準ライブラリのみを使用しています。Codexのテストは`codex`がインストールされているときに実行され、スタブのモデルを使うのでAPIキーは不要です。IssueとPull Requestを歓迎します。

@@ -2,7 +2,7 @@
   <img src="assets/hero.svg" alt="A Slack reply wakes the waiting Claude Code session" width="100%">
 </p>
 
-<h1 align="center">claude-slack-wait</h1>
+<h1 align="center">wake-on-reply</h1>
 
 <p align="center">
   <strong>Ask on Slack. Walk away. Claude picks the work back up when they answer.</strong>
@@ -26,7 +26,7 @@ Claude  Waiting on that thread. I'll update the plan once there is an answer.
 
         ⋯ 3 hours later, nobody at the keyboard ⋯
 
-        [claude-slack-wait] New replies: 1, new reactions: 0
+        [wake-on-reply] New replies: 1, new reactions: 0
 Claude  Mina picked option B and wants the old index kept for a week.
         Updating the migration plan…
 ```
@@ -51,13 +51,24 @@ agent-slack auth test
 **2. Add the skill to Claude Code.**
 
 ```bash
-claude plugin marketplace add feelgom/claude-slack-wait
-claude plugin install slack-wait@claude-slack-wait
+claude plugin marketplace add feelgom/wake-on-reply
+claude plugin install wake-on-reply@wake-on-reply
 ```
 
 **3. Start a new session, paste a Slack link, and say what to do next.** In Slack, use **More actions → Copy link** on the message.
 
 > `<Slack link>` Continue when they answer.
+
+## Upgrading from claude-slack-wait
+
+This project used to be called `claude-slack-wait`. GitHub forwards the old address, but the plugin ID changed, so reinstall once and start a new session:
+
+```bash
+claude plugin uninstall slack-wait@claude-slack-wait
+claude plugin marketplace remove claude-slack-wait
+claude plugin marketplace add feelgom/wake-on-reply
+claude plugin install wake-on-reply@wake-on-reply
+```
 
 ## Things to say
 
@@ -107,9 +118,9 @@ It also works in the Codex CLI. Codex does not wake a session when a background 
 Set up agent-slack as in step 1, then put the skill where Codex looks for skills:
 
 ```bash
-git clone https://github.com/feelgom/claude-slack-wait ~/claude-slack-wait
+git clone https://github.com/feelgom/wake-on-reply ~/wake-on-reply
 mkdir -p ~/.agents/skills
-ln -s ~/claude-slack-wait/skills/claude-slack-wait ~/.agents/skills/claude-slack-wait
+ln -s ~/wake-on-reply/skills/wake-on-reply ~/.agents/skills/wake-on-reply
 ```
 
 - Codex sessions run by other apps, such as T3 Code, cannot be woken this way. The script says so and stops at once.
@@ -140,12 +151,12 @@ ln -s ~/claude-slack-wait/skills/claude-slack-wait ~/.agents/skills/claude-slack
 | `invalid_auth` or `not_authed` | `agent-slack auth import-desktop` |
 | No Slack desktop app | `agent-slack auth import-chrome` (macOS) or `import-firefox` |
 | `channel_not_found` | Check that your account can open the link |
-| Claude does not use the skill | Start a new session, or say "use claude-slack-wait" |
+| Claude does not use the skill | Start a new session, or say "use wake-on-reply" |
 
 ## Development
 
 ```bash
-cd skills/claude-slack-wait/scripts && python3 -m unittest
+cd skills/wake-on-reply/scripts && python3 -m unittest
 ```
 
 Only the Python standard library is used. The Codex test runs when `codex` is installed; it uses a stub model, so it needs no API key. Issues and pull requests are welcome.
