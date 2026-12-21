@@ -100,6 +100,22 @@ Claude Code wakes a session when one of its background commands finishes. The sc
 
 Your own messages and reactions are ignored. After the first reply it waits for one quiet minute, so several messages in a row arrive together. If the answer is only "let me check", Claude goes back to waiting.
 
+## Codex
+
+It also works in the Codex CLI. Codex does not wake a session when a background command ends, so the script delivers the reply itself: it starts a new turn on the thread through the local app-server that the Codex CLI runs, and the reply appears in the open session.
+
+Set up agent-slack as in step 1, then put the skill where Codex looks for skills:
+
+```bash
+git clone https://github.com/feelgom/claude-slack-wait ~/claude-slack-wait
+mkdir -p ~/.agents/skills
+ln -s ~/claude-slack-wait/skills/claude-slack-wait ~/.agents/skills/claude-slack-wait
+```
+
+- Codex sessions run by other apps, such as T3 Code, cannot be woken this way. The script says so and stops at once.
+- Codex marks this app-server protocol as experimental. A [daily test run](.github/workflows/test.yml) checks it against the latest Codex release.
+- In Codex the reply arrives as a new message in the conversation, not as command output.
+
 ## Safety
 
 - The script only reads Slack. It never posts, reacts or marks anything as read on purpose.
@@ -129,10 +145,10 @@ Your own messages and reactions are ignored. After the first reply it waits for 
 ## Development
 
 ```bash
-cd skills/claude-slack-wait/scripts && python3 -m unittest test_slack_wait
+cd skills/claude-slack-wait/scripts && python3 -m unittest
 ```
 
-Only the Python standard library is used. Issues and pull requests are welcome.
+Only the Python standard library is used. The Codex test runs when `codex` is installed; it uses a stub model, so it needs no API key. Issues and pull requests are welcome.
 
 ## License
 

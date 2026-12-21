@@ -1,0 +1,29 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # Daily, so a new Codex release that changes the app-server protocol fails here before users hit it.
+  schedule:
+    - cron: '17 0 * * *'
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install the latest Codex CLI
+        run: npm install --global @openai/codex@latest && codex --version
+      - name: Run tests
+        working-directory: skills/claude-slack-wait/scripts
+        env:
+          REQUIRE_CODEX: '1'
+        run: python -W error::ResourceWarning -m unittest -v

@@ -100,6 +100,22 @@ Claude Code는 백그라운드 명령이 끝나면 그 세션을 깨웁니다. �
 
 내가 쓴 메시지와 반응은 무시합니다. 첫 답글 뒤에는 1분 동안 더 오는지 기다려 연달아 온 메시지를 한 번에 전달합니다. "확인해볼게요" 정도의 답이면 Claude가 다시 기다립니다.
 
+## Codex
+
+Codex CLI에서도 동작합니다. Codex는 백그라운드 명령이 끝나도 세션을 깨우지 않으므로, 스크립트가 답을 직접 전달합니다. Codex CLI가 띄우는 로컬 app-server를 통해 그 스레드에 새 턴을 시작하고, 답은 열려 있는 세션에 나타납니다.
+
+빠른 시작 1단계처럼 agent-slack을 설정한 뒤, Codex가 스킬을 찾는 곳에 스킬을 둡니다.
+
+```bash
+git clone https://github.com/feelgom/claude-slack-wait ~/claude-slack-wait
+mkdir -p ~/.agents/skills
+ln -s ~/claude-slack-wait/skills/claude-slack-wait ~/.agents/skills/claude-slack-wait
+```
+
+- T3 Code처럼 다른 앱이 실행하는 Codex 세션은 이 방법으로 깨울 수 없습니다. 스크립트가 그렇게 알리고 바로 멈춥니다.
+- Codex는 이 app-server 프로토콜을 실험 기능으로 표시합니다. [매일 도는 테스트](.github/workflows/test.yml)가 최신 Codex 릴리스로 확인합니다.
+- Codex에서는 답이 명령 출력이 아니라 대화의 새 메시지로 들어옵니다.
+
 ## 안전
 
 - 스크립트는 Slack을 읽기만 합니다. 메시지나 반응을 남기지 않고, 일부러 읽음으로 표시하지도 않습니다.
@@ -129,10 +145,10 @@ Claude Code는 백그라운드 명령이 끝나면 그 세션을 깨웁니다. �
 ## 개발
 
 ```bash
-cd skills/claude-slack-wait/scripts && python3 -m unittest test_slack_wait
+cd skills/claude-slack-wait/scripts && python3 -m unittest
 ```
 
-Python 표준 라이브러리만 사용합니다. 이슈와 PR을 환영합니다.
+Python 표준 라이브러리만 사용합니다. Codex 테스트는 `codex`가 설치되어 있을 때 돌고, 가짜 모델을 쓰므로 API 키가 필요 없습니다. 이슈와 PR을 환영합니다.
 
 ## 라이선스
 

@@ -100,6 +100,22 @@ Claude Codeは、バックグラウンドコマンドが終了するとそのセ
 
 自分のメッセージとリアクションは無視します。最初の返信のあと1分間様子を見て、続けて届いたメッセージをまとめて渡します。「確認します」のような返信なら、Claudeは再び待機します。
 
+## Codex
+
+Codex CLIでも動作します。Codexはバックグラウンドコマンドが終了してもセッションを起こさないため、スクリプトが返信を直接届けます。Codex CLIが起動するローカルのapp-serverを通じてそのスレッドに新しいターンを開始し、返信は開いているセッションに表示されます。
+
+クイックスタートの手順1と同じくagent-slackを設定してから、Codexがスキルを探す場所にスキルを置きます。
+
+```bash
+git clone https://github.com/feelgom/claude-slack-wait ~/claude-slack-wait
+mkdir -p ~/.agents/skills
+ln -s ~/claude-slack-wait/skills/claude-slack-wait ~/.agents/skills/claude-slack-wait
+```
+
+- T3 Codeなど、ほかのアプリが実行するCodexセッションはこの方法では起こせません。スクリプトがその旨を伝えてすぐに止まります。
+- Codexはこのapp-serverプロトコルを実験的機能としています。[毎日のテスト](.github/workflows/test.yml)が最新のCodexリリースで確認します。
+- Codexでは、返信はコマンド出力ではなく会話の新しいメッセージとして届きます。
+
 ## 安全性
 
 - スクリプトはSlackを読むだけです。投稿やリアクションはせず、意図的に既読にすることもありません。
@@ -129,10 +145,10 @@ Claude Codeは、バックグラウンドコマンドが終了するとそのセ
 ## 開発
 
 ```bash
-cd skills/claude-slack-wait/scripts && python3 -m unittest test_slack_wait
+cd skills/claude-slack-wait/scripts && python3 -m unittest
 ```
 
-Python標準ライブラリのみを使用しています。IssueとPull Requestを歓迎します。
+Python標準ライブラリのみを使用しています。Codexのテストは`codex`がインストールされているときに実行され、スタブのモデルを使うのでAPIキーは不要です。IssueとPull Requestを歓迎します。
 
 ## ライセンス
 
