@@ -91,13 +91,13 @@ requires_openai_auth = false
         self.assertFalse(codex_wake.is_loaded('00000000-0000-0000-0000-000000000000', self.socket))
 
     def test_turn_reaches_the_open_thread_and_the_model(self):
-        turn = codex_wake.start_turn(self.thread, '[claude-slack-wait] WAKE-TEST', self.socket)
+        turn = codex_wake.start_turn(self.thread, '[wake-on-reply] WAKE-TEST', self.socket)
         while True:  # The TUI must see the turn run to the end.
             message = self.tui.receive()
             if message.get('method') == 'turn/completed':
                 break
         self.assertEqual(message['params']['turn']['id'], turn)
-        self.assertTrue(any(b'[claude-slack-wait] WAKE-TEST' in request for request in MODEL_REQUESTS))
+        self.assertTrue(any(b'[wake-on-reply] WAKE-TEST' in request for request in MODEL_REQUESTS))
 
     def test_unreachable_socket_is_a_codex_error(self):
         with self.assertRaises(codex_wake.CodexError):
